@@ -2061,6 +2061,145 @@
         color: var(--ink-primary);
       }
 
+      .about-privacy-copy {
+        margin: 0 0 12px;
+        max-width: 52ch;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink-primary);
+      }
+
+      .about-consent-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+      }
+
+      .about-consent-status {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(17, 17, 17, 0.78);
+      }
+
+      .about-consent-actions {
+        display: inline-flex;
+        gap: 6px;
+      }
+
+      .about-consent-btn {
+        height: 28px;
+        min-width: 82px;
+        padding: 0 12px;
+        border: 1px solid var(--rule-ink);
+        background: transparent;
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+
+      .about-consent-btn:hover {
+        background: rgba(17, 17, 17, 0.1);
+      }
+
+      .about-consent-btn.is-active {
+        background: var(--ink-primary);
+        color: var(--accent);
+      }
+
+      /* UK GDPR / PECR Opt-In Cookie Consent Banner */
+      .cookie-banner {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 60;
+        width: min(352px, calc(100vw - 32px));
+        background: var(--bg-panel);
+        border: 1px solid var(--rule-ink);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 6px 24px rgba(17, 17, 17, 0.08);
+      }
+
+      .cookie-banner-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .cookie-banner-title {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .cookie-banner-link {
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        white-space: nowrap;
+      }
+
+      .cookie-banner-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .cookie-banner-copy {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-secondary);
+      }
+
+      .cookie-banner-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .cookie-btn {
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid var(--rule-ink);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 140ms ease;
+      }
+
+      .cookie-btn-decline {
+        background: var(--bg-panel);
+      }
+
+      .cookie-btn-decline:hover {
+        background: var(--bg-subtle);
+      }
+
+      .cookie-btn-accept {
+        background: var(--accent);
+      }
+
+      .cookie-btn-accept:hover {
+        background: #bfe100;
+      }
+
       @media (max-width: 900px) {
         .topbar-brand {
           width: auto;
@@ -2217,6 +2356,13 @@
         .about-two-col {
           grid-template-columns: 1fr;
           gap: 14px;
+        }
+        .cookie-banner {
+          left: 12px;
+          right: 12px;
+          bottom: 50px;
+          width: auto;
+          padding: 12px 14px;
         }
       }
 
@@ -3484,15 +3630,203 @@
                   </a>
                 </div>
               </div>
+
+              <div id="about-privacy-row" class="about-row">
+                <div class="about-row-label">Cookies &amp; Privacy</div>
+                <div>
+                  <p class="about-privacy-copy">
+                    If you opt in, Mudman uses Google Analytics 4 cookies to get a rough sense of visits and which
+                    features people enjoy most (like exports, patterns, and stickers). No analytics cookies are ever
+                    set without your say-so, and there's no ad tracking. Your choice stays saved in your browser, and
+                    you can switch it whenever you like.
+                  </p>
+                  <div class="about-consent-bar">
+                    <span id="about-consent-status" class="about-consent-status">Currently: Not chosen yet</span>
+                    <div class="about-consent-actions" role="group" aria-label="Analytics Cookie Preference">
+                      <button id="about-cookie-decline" type="button" class="about-consent-btn">No thanks</button>
+                      <button id="about-cookie-accept" type="button" class="about-consent-btn">Yes, accept</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </section>
           </div>
         </main>
       </div>
     </div>
 
+    <div
+      id="cookie-banner"
+      class="cookie-banner hidden"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Cookie preferences"
+    >
+      <div class="cookie-banner-header">
+        <span class="cookie-banner-title">A quick note on cookies</span>
+        <button id="cookie-info-btn" type="button" class="cookie-banner-link">Learn more</button>
+      </div>
+      <p class="cookie-banner-copy">
+        Mind if we use Google Analytics cookies to see how people play with Mudman? Nothing gets set unless you say
+        yes — and there are zero ad trackers.
+      </p>
+      <div class="cookie-banner-actions">
+        <button id="cookie-decline-btn" type="button" class="cookie-btn cookie-btn-decline">No thanks</button>
+        <button id="cookie-accept-btn" type="button" class="cookie-btn cookie-btn-accept">Yes, accept</button>
+      </div>
+    </div>
+
     <script>
       (() => {
         "use strict";
+
+        // =========================================================================
+        // 0. UK GDPR / PECR OPT-IN ANALYTICS CONSENT (GA4: G-4VSSGTZ987)
+        //    No analytics script or cookies are loaded until the user clicks Accept.
+        // =========================================================================
+        const GA_MEASUREMENT_ID = "G-4VSSGTZ987";
+        const CONSENT_STORAGE_KEY = "mudman_cookie_consent";
+        let gaScriptLoaded = false;
+        let analyticsConsent = null; // "granted" | "denied" | null
+
+        function readStoredConsent() {
+          try {
+            const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+            return saved === "granted" || saved === "denied" ? saved : null;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function writeStoredConsent(value) {
+          try {
+            window.localStorage.setItem(CONSENT_STORAGE_KEY, value);
+          } catch (_err) {}
+        }
+
+        function clearAnalyticsCookies() {
+          try {
+            const cookieNames = document.cookie
+              .split(";")
+              .map((part) => part.trim().split("=")[0])
+              .filter((name) => name === "_ga" || name.startsWith("_ga_") || name === "_gid" || name === "_gat");
+            if (cookieNames.length === 0) return;
+            const hostParts = window.location.hostname.split(".");
+            const domainCandidates = [""];
+            for (let i = 0; i < hostParts.length - 1; i++) {
+              domainCandidates.push(`; domain=.${hostParts.slice(i).join(".")}`);
+            }
+            const past = "Thu, 01 Jan 1970 00:00:00 GMT";
+            cookieNames.forEach((name) => {
+              domainCandidates.forEach((dom) => {
+                document.cookie = `${name}=; expires=${past}; path=/${dom}; SameSite=Lax`;
+              });
+            });
+          } catch (_err) {}
+        }
+
+        function loadGoogleAnalytics() {
+          window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+          if (gaScriptLoaded) {
+            if (typeof window.gtag === "function") {
+              window.gtag("consent", "update", {
+                analytics_storage: "granted",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+              });
+            }
+            return;
+          }
+          gaScriptLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag("consent", "default", {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+          });
+          window.gtag("js", new Date());
+          window.gtag("config", GA_MEASUREMENT_ID, {
+            anonymize_ip: true,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          const s = document.createElement("script");
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+          document.head.appendChild(s);
+        }
+
+        function syncConsentUi() {
+          const banner = document.getElementById("cookie-banner");
+          const statusEl = document.getElementById("about-consent-status");
+          const declineBtn = document.getElementById("about-cookie-decline");
+          const acceptBtn = document.getElementById("about-cookie-accept");
+
+          if (banner) {
+            banner.classList.toggle("hidden", analyticsConsent !== null);
+          }
+          if (statusEl) {
+            statusEl.textContent =
+              analyticsConsent === "granted"
+                ? "Currently: Accepted"
+                : analyticsConsent === "denied"
+                  ? "Currently: Declined"
+                  : "Currently: Not chosen yet";
+          }
+          if (declineBtn) {
+            declineBtn.classList.toggle("is-active", analyticsConsent === "denied");
+            declineBtn.setAttribute("aria-pressed", String(analyticsConsent === "denied"));
+          }
+          if (acceptBtn) {
+            acceptBtn.classList.toggle("is-active", analyticsConsent === "granted");
+            acceptBtn.setAttribute("aria-pressed", String(analyticsConsent === "granted"));
+          }
+        }
+
+        function setCookieConsent(choice) {
+          if (choice !== "granted" && choice !== "denied") return;
+          analyticsConsent = choice;
+          writeStoredConsent(choice);
+          if (choice === "granted") {
+            loadGoogleAnalytics();
+          } else {
+            window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+            if (typeof window.gtag === "function") {
+              window.gtag("consent", "update", {
+                analytics_storage: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+              });
+            }
+            clearAnalyticsCookies();
+          }
+          syncConsentUi();
+        }
+
+        function initCookieConsent() {
+          analyticsConsent = readStoredConsent();
+          if (analyticsConsent === "granted") {
+            loadGoogleAnalytics();
+          } else {
+            window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+          }
+          syncConsentUi();
+        }
+
+        function trackEvent(eventName, params = {}) {
+          if (analyticsConsent !== "granted") return;
+          try {
+            if (typeof window.gtag === "function") {
+              window.gtag("event", eventName, params);
+            }
+          } catch (_err) {}
+        }
 
         // =========================================================================
         // 1. BUILT-IN MUDMAN GEOMETRIC VECTOR GLYPH SET (5x9 Grid: 500 x 900)
@@ -6541,12 +6875,24 @@
           const svgStr = buildCleanExportSvgString(false, m.w, m.h, false);
           const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
           downloadBlob(blob, exportFileName("svg"));
+          trackEvent("export_svg", {
+            view_mode: state.viewMode,
+            symmetry: state.symmetry,
+            dimensions: `${m.w}x${m.h}`,
+            char_count: (state.chars || "S").length
+          });
         }
 
         function handleExportPng() {
           const m = getArtboardMetrics();
           const outW = m.w;
           const outH = m.h;
+          trackEvent("export_png", {
+            view_mode: state.viewMode,
+            symmetry: state.symmetry,
+            dimensions: `${outW}x${outH}`,
+            transparent: state.pngTransparent
+          });
           const svgForCanvas = buildCleanExportSvgString(state.pngTransparent, outW, outH, true);
           const blob = new Blob([svgForCanvas], { type: "image/svg+xml;charset=utf-8" });
           const url = URL.createObjectURL(blob);
@@ -8027,7 +8373,11 @@
         }
 
         function setAboutOpen(open) {
+          const wasOpen = state.aboutOpen;
           state.aboutOpen = Boolean(open);
+          if (state.aboutOpen && !wasOpen) {
+            trackEvent("open_about");
+          }
           if (el.canvasStage) {
             el.canvasStage.classList.toggle("hidden", state.aboutOpen);
           }
@@ -8079,6 +8429,7 @@
                 if (target === "mockup" && state.viewMode !== "mockup") {
                   state.lastFlatViewMode = state.viewMode;
                   state.viewMode = "mockup";
+                  trackEvent("switch_view", { view_mode: "mockup", source: "panel" });
                   syncAllControlsFromState();
                   renderSvg();
                 } else if (target !== "mockup" && state.viewMode === "mockup") {
@@ -8221,6 +8572,7 @@
           document.querySelectorAll("[data-symmetry]").forEach((btn) => {
             btn.addEventListener("click", () => {
               state.symmetry = btn.dataset.symmetry;
+              trackEvent("select_symmetry", { symmetry: state.symmetry });
               syncAllControlsFromState();
               renderSvg();
             });
@@ -8503,6 +8855,7 @@
             state.outerColor = pal.outerColor;
             if (pal.stickerColor) state.stickerColor = pal.stickerColor;
             state.preset = "custom";
+            trackEvent("randomise_colours", { view_mode: state.viewMode });
             syncColorInputs();
             renderSvg();
           });
@@ -8542,6 +8895,7 @@
                 state.lastFlatViewMode = state.viewMode;
               }
               state.viewMode = nextView;
+              trackEvent("switch_view", { view_mode: nextView, source: "switcher" });
               if (state.aboutOpen) setAboutOpen(false);
               syncAllControlsFromState();
               renderSvg();
@@ -9618,7 +9972,18 @@
           el.mutateBtn.addEventListener("click", () => {
             if (state.aboutOpen) setAboutOpen(false);
             mutateDesign();
+            trackEvent("randomise_design", {
+              view_mode: state.viewMode,
+              symmetry: state.symmetry
+            });
           });
+          if (el.aboutView) {
+            el.aboutView.querySelectorAll("a[href]").forEach((link) => {
+              link.addEventListener("click", () => {
+                trackEvent("click_case_study_link", { link_url: link.href });
+              });
+            });
+          }
           el.exportSvgBtn.addEventListener("click", handleExportSvg);
           el.exportPngBtn.addEventListener("click", handleExportPng);
           if (el.railExportSvgBtn) {
@@ -9626,6 +9991,34 @@
           }
           if (el.railExportPngBtn) {
             el.railExportPngBtn.addEventListener("click", handleExportPng);
+          }
+
+          const cookieAcceptBtn = document.getElementById("cookie-accept-btn");
+          const cookieDeclineBtn = document.getElementById("cookie-decline-btn");
+          const cookieInfoBtn = document.getElementById("cookie-info-btn");
+          const aboutCookieAcceptBtn = document.getElementById("about-cookie-accept");
+          const aboutCookieDeclineBtn = document.getElementById("about-cookie-decline");
+
+          if (cookieAcceptBtn) {
+            cookieAcceptBtn.addEventListener("click", () => setCookieConsent("granted"));
+          }
+          if (cookieDeclineBtn) {
+            cookieDeclineBtn.addEventListener("click", () => setCookieConsent("denied"));
+          }
+          if (aboutCookieAcceptBtn) {
+            aboutCookieAcceptBtn.addEventListener("click", () => setCookieConsent("granted"));
+          }
+          if (aboutCookieDeclineBtn) {
+            aboutCookieDeclineBtn.addEventListener("click", () => setCookieConsent("denied"));
+          }
+          if (cookieInfoBtn) {
+            cookieInfoBtn.addEventListener("click", () => {
+              setAboutOpen(true);
+              const privacyRow = document.getElementById("about-privacy-row");
+              if (privacyRow && typeof privacyRow.scrollIntoView === "function") {
+                requestAnimationFrame(() => privacyRow.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+              }
+            });
           }
 
           window.addEventListener("resize", () => {
@@ -9641,6 +10034,7 @@
         // =========================================================================
         // 12. BOOTSTRAP
         // =========================================================================
+        initCookieConsent();
         bindEvents();
         syncDrawerUi();
         syncFontUi();
